@@ -17,7 +17,7 @@ BookStack digitizes catalogue discovery, live copy availability, remote CAT-exam
 3. Copy environment config: `Copy-Item .env.example .env`
 4. Start PostgreSQL 16 (`docker compose up -d --wait`) or set `DATABASE_URL` and `TEST_DATABASE_URL` in `.env` to a direct PostgreSQL 16 URL.
 5. Apply migrations and seed sample VIT data: `alembic upgrade head` and `python -m alembic.seed`
-6. Run the API server: `uvicorn app.main:app --reload` (Swagger UI at `http://127.0.0`)
+6. Run the API server: `uvicorn app.main:app --reload` (Swagger UI at `http://localhost:8000/docs`)
 7. Sweep expired reservation holds: `python -m app.jobs.expire_holds`
 
 ## Environment Variables
