@@ -1,0 +1,39 @@
+services:
+  - type: web
+    name: bookstack-vit-api
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: bookstack-vit-db
+          property: connectionString
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "60"
+      - key: REFRESH_TOKEN_EXPIRE_DAYS
+        value: "7"
+      - key: HOLD_HOURS
+        value: "4"
+      - key: STUDENT_MAX_ACTIVE
+        value: "4"
+      - key: STUDENT_LOAN_DAYS
+        value: "14"
+      - key: FACULTY_MAX_ACTIVE
+        value: "10"
+      - key: FACULTY_LOAN_DAYS
+        value: "30"
+      - key: MAX_RENEWALS
+        value: "2"
+      - key: DAILY_FINE_INR
+        value: "5"
+
+databases:
+  - name: bookstack-vit-db
+    plan: free
+    region: singapore
+    databaseName: bookstack
+    user: bookstack

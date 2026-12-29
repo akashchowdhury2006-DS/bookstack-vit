@@ -1,7 +1,6 @@
 from functools import lru_cache
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
         env_file=".env",
@@ -25,6 +24,11 @@ class Settings(BaseSettings):
     max_renewals: int = 2
     daily_fine_inr: int = 5
 
+    def model_post_init(self, __context: object) -> None:
+        if self.database_url.startswith("postgresql://"):
+            self.database_url = self.database_url.replace("postgresql://", "postgresql+psycopg://", 1)
+        if self.test_database_url.startswith("postgresql://"):
+            self.test_database_url = self.test_database_url.replace("postgresql://", "postgresql+psycopg://", 1)
 
 @lru_cache
 def get_settings() -> Settings:
